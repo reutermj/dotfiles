@@ -15,37 +15,29 @@ echo "deb [arch=amd64,arm64,armhf signed-by=/etc/apt/keyrings/packages.microsoft
 rm -f packages.microsoft.gpg
 sudo apt install -y apt-transport-https
 
-echo "Upgrading to unstable"
+echo "Upgrading"
 sudo apt update 
 sudo apt -y dist-upgrade 
 sudo apt -y autoremove --purge
 
 echo "Installing base packages"
 sudo apt -y install \
-    nvidia-driver unzip flatpak p7zip-full \
+    nvidia-driver unzip p7zip-full \
     xorg i3-wm rxvt-unicode rofi feh compton \
     pulseaudio pavucontrol pulseaudio-module-bluetooth bluez \
     clang clangd clang-tidy clang-format lcov \
     code \
-    steam-devices zenity
+    steam-installer steam-devices zenity \
+    firefox-esr vlc qbittorrent
 
 sudo apt -y autoremove --purge
 sudo apt -y autoclean
 
-echo "Adding flathub repo"
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-
-echo "Installing flatpaks"
-flatpak install -y flathub com.valvesoftware.Steam
-flatpak install -y com.google.Chrome
-flatpak install -y flathub com.github.tchx84.Flatseal
-flatpak install -y flathub org.polymc.PolyMC
-flatpak install -y flathub com.discordapp.Discord
-flatpak install -y flathub com.valvesoftware.Steam.CompatibilityTool.Proton-GE
-flatpak install -y flathub org.qbittorrent.qBittorrent
-flatpak install -y flathub org.videolan.VLC
-flatpak install -y flathub com.github.Matoking.protontricks
-python3 /home/mark/.rootscripts/nvidia_driver_flatpak.py
+echo "Installing Discord"
+# Discord isn't packaged by Debian; it publishes its own .deb.
+wget -qO /tmp/discord.deb "https://discord.com/api/download?platform=linux&format=deb"
+sudo apt -y install /tmp/discord.deb
+rm -f /tmp/discord.deb
 
 # Caps Lock as Super comes from `setxkbmap -option caps:super` in the i3 config. Replacing the
 # xkb-data package's symbols/pc file stopped working when a package update restored it.
