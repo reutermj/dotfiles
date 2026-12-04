@@ -47,9 +47,8 @@ flatpak install -y flathub org.videolan.VLC
 flatpak install -y flathub com.github.Matoking.protontricks
 python3 /home/mark/.rootscripts/nvidia_driver_flatpak.py
 
-echo "Changing Caps Lock to Super"
-sudo rm /usr/share/X11/xkb/symbols/pc
-sudo cp /home/mark/.installscripts/pc /usr/share/X11/xkb/symbols/pc
+# Caps Lock as Super comes from `setxkbmap -option caps:super` in the i3 config. Replacing the
+# xkb-data package's symbols/pc file stopped working when a package update restored it.
 
 echo "Fixing boot with nvidia driver"
 sudo rm /etc/default/grub
