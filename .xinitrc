@@ -1,4 +1,4 @@
-desktop
+tearing
 feh --bg-scale ~/.wallpapers/wallpaper.jpg
 xrdb -merge ~/.Xresources
 compton &
