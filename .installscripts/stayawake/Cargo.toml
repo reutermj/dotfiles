@@ -1,0 +1,18 @@
+[package]
+name = "stayawake"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Keeps an X session's screen awake while applications ask it to"
+license = "MIT"
+
+[dependencies]
+x11rb = { version = "0.13", features = ["screensaver"] }
+zbus = "5"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
